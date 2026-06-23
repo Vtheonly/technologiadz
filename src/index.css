@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   GLOBAL DESIGN TOKENS
+   Controlled color system, typography hierarchy, grid spacing.
+   ============================================================ */
+
+:root {
+  --color-bg: #050B14;
+  --color-bg-deep: #02050D;
+  --color-panel: #090F1E;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #94A3B8;
+  --color-text-muted: #64748B;
+  --color-accent-teal: #00F2FE;
+  --color-accent-purple: #AB1DFE;
+
+  /* 8px spacing scale (grid discipline) */
+  --space-1: 0.5rem;   /* 8 */
+  --space-2: 1rem;     /* 16 */
+  --space-3: 1.5rem;   /* 24 */
+  --space-4: 2rem;     /* 32 */
+  --space-5: 2.5rem;   /* 40 */
+  --space-6: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-10: 5rem;    /* 80 */
+  --space-12: 6rem;    /* 96 */
+  --space-16: 8rem;    /* 128 */
+  --space-20: 10rem;   /* 160 */
+
+  /* Consistent radius system */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion language — shared easing curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+}
+
+/* ============================================================
+   TYPOGRAPHY HIERARCHY
+   Strong contrast between title / subtitle / body.
+   ============================================================ */
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+h2 { font-size: clamp(1.875rem, 3.5vw, 3rem); }
+h3 { font-size: clamp(1.125rem, 1.5vw, 1.25rem); }
+
+p {
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   SCROLLBAR — controlled, branded
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 254, 0.18);
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.35);
+}
+
+/* ============================================================
+   FOCUS STATES — reshape the interface toward the active element
+   ============================================================ */
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent-teal);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+/* ============================================================
+   3D CONTEXT — preserve-3d utility for parallax tilt cards
+   ============================================================ */
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* ============================================================
+   AMBIENT BACKGROUND MOTION — extremely subtle gradient drift
+   ============================================================ */
+
+.ambient-drift {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 242, 254, 0.04) 0%,
+    rgba(171, 29, 254, 0.04) 50%,
+    rgba(0, 242, 254, 0.04) 100%
+  );
+  background-size: 200% 200%;
+  animation: ambientDrift 18s ease-in-out infinite;
+}
+
+@keyframes ambientDrift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ============================================================
+   NOISE TEXTURE — barely-visible grain for depth
+   ============================================================ */
+
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================
+   REDUCED MOTION — accessibility
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
